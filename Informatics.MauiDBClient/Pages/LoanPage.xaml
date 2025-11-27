@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Informatics.MauiDBClient.Pages.LoanPage"
+    Title="Loans">
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+
+        <Button
+            Text="Add Loan"
+            Command="{Binding OpenAddLoanCommand}"
+            HorizontalOptions="Fill"
+            BackgroundColor="#27AE60"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="10"
+            Padding="10" />
+
+        <CollectionView
+            x:Name="LoansList"
+            ItemsSource="{Binding Loans}"
+            SelectionMode="Single"
+            VerticalOptions="FillAndExpand"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="*,Auto,Auto"
+                        RowDefinitions="Auto,Auto"
+                        BackgroundColor="White">
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Text="{Binding LoanNumber}"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            TextColor="Black"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Text="{Binding MemberName, StringFormat='Member: {0}'}"
+                            FontSize="14"
+                            TextColor="Gray"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="{Binding BookTitle, StringFormat='Book: {0}'}"
+                            FontSize="14"
+                            TextColor="Gray"
+                            HorizontalTextAlignment="End"
+                            VerticalOptions="Center" />
+
+                        <Button
+                            Grid.Row="0"
+                            Grid.RowSpan="2"
+                            Grid.Column="2"
+                            Text="Radera"
+                            Command="{Binding Path=BindingContext.DeleteLoanCommand, Source={x:Reference LoansList}}"
+                            CommandParameter="{Binding Id}"
+                            BackgroundColor="Transparent"
+                            TextColor="Red"
+                            FontSize="20"
+                            Padding="5" />
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No loans found."
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    FontSize="16"
+                    FontAttributes="Italic"
+                    TextColor="Gray" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
+

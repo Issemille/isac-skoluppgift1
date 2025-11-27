@@ -1,0 +1,93 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Informatics.MauiDBClient.ViewModels"
+             xmlns:m="clr-namespace:Informatics.MauiDBClient.Models"
+             x:Class="Informatics.MauiDBClient.Pages.AddLoanPage"
+             x:DataType="vm:LoanAddViewModel"
+             Title="Add Loan">
+
+    <Grid Padding="20"
+          ColumnDefinitions="2*, 3*"
+          RowDefinitions="*">
+
+        <ScrollView Grid.Column="0">
+            <VerticalStackLayout Spacing="15">
+
+                <Entry Placeholder="Loan Number"
+                       Text="{Binding NewLoan.LoanNumber}"
+                       MaxLength="20" />
+
+                <DatePicker Date="{Binding NewLoan.LoanDate}"
+                            Format="yyyy-MM-dd"
+                            IsEnabled="False" />
+
+                <DatePicker Date="{Binding NewLoan.DueDate}"
+                            Format="yyyy-MM-dd"
+                            MinimumDate="{Binding NewLoan.LoanDate}" />
+
+                <Label Text="Selected Member:" FontAttributes="Bold" />
+                <Label Text="{Binding SelectedMember.FullName}" />
+
+                <Label Text="Selected Book:" FontAttributes="Bold" />
+                <Label Text="{Binding SelectedBook.Title}" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Save"
+                            Command="{Binding SaveLoanCommand}"
+                            BackgroundColor="#27AE60"
+                            TextColor="White"
+                            CornerRadius="10" />
+                    <Button Text="Back"
+                            Command="{Binding GoBackCommand}"
+                            BackgroundColor="#B0B0B0"
+                            TextColor="Black"
+                            CornerRadius="10" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="20">
+
+                <VerticalStackLayout>
+                    <Label Text="Members" FontAttributes="Bold" FontSize="16" />
+                    <CollectionView ItemsSource="{Binding Members}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedMember, Mode=TwoWay}"
+                                    HeightRequest="250">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="m:Member">
+                                <Frame Padding="5" HasShadow="False" BorderColor="LightGray">
+                                    <Label Text="{Binding FullName}" />
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <Label Text="Books" FontAttributes="Bold" FontSize="16" />
+                    <CollectionView ItemsSource="{Binding Books}"
+                                    SelectionMode="Single"
+                                    SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+                                    HeightRequest="250">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="m:Book">
+                                <Frame Padding="5" HasShadow="False" BorderColor="LightGray">
+                                    <Label Text="{Binding Title}" />
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
+
+
+
+
+

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Informatics.MauiDBClient.Pages.BookPage"
+    Title="Books">
+
+    <Grid RowDefinitions="Auto,*" Padding="15" RowSpacing="10">
+
+        <Button
+            Grid.Row="0"
+            Text="Add Book"
+            Command="{Binding OpenAddBookCommand}"
+            HorizontalOptions="Fill"
+            BackgroundColor="#27AE60"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="10"
+            Padding="10" />
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="BooksList"
+            ItemsSource="{Binding Books}"
+            SelectionMode="Single"
+            VerticalOptions="FillAndExpand">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10"
+                          ColumnDefinitions="*,Auto"
+                          RowDefinitions="Auto,Auto,Auto,Auto"
+                          BackgroundColor="White">
+
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="{Binding Title}"
+                               FontAttributes="Bold"
+                               FontSize="18" />
+
+                        <Label Grid.Row="1" Grid.Column="0"
+                               Text="{Binding Author, StringFormat='Author: {0}'}"
+                               FontSize="14"
+                               TextColor="Gray" />
+
+                        <Label Grid.Row="2" Grid.Column="0"
+                               Text="{Binding BookCode, StringFormat='Code: {0}'}"
+                               FontSize="14"
+                               TextColor="Gray" />
+
+                        <Label Grid.Row="3" Grid.Column="0"
+                               Text="{Binding AvailableCopies, StringFormat='Available: {0}'}"
+                               FontSize="14"
+                               TextColor="Gray" />
+
+                        <Button Grid.Row="0" Grid.Column="1"
+                                Grid.RowSpan="4"
+                                Text="Radera"
+                                BackgroundColor="Transparent"
+                                TextColor="Red"
+                                FontSize="20"
+                                Padding="0"
+                                Command="{Binding Path=BindingContext.DeleteBookCommand, Source={x:Reference BooksList}}"
+                                CommandParameter="{Binding BookCode}" />
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="No books found."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="16"
+                       FontAttributes="Italic"
+                       TextColor="Gray" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
+
+
+

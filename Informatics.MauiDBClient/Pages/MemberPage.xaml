@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Informatics.MauiDBClient.Pages.MemberPage"
+    Title="Members">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <Button
+                Text="Add Member"
+                Command="{Binding OpenAddMemberCommand}"
+                HorizontalOptions="Fill"
+                BackgroundColor="#27AE60"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                Padding="10" />
+
+            <CollectionView
+                x:Name="MembersList"
+                ItemsSource="{Binding Members}"
+                SelectionMode="Single"
+                VerticalOptions="FillAndExpand"
+                ItemsUpdatingScrollMode="KeepItemsInView">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid
+                            Padding="10"
+                            ColumnDefinitions="*,Auto"
+                            RowDefinitions="Auto,Auto,Auto"
+                            BackgroundColor="White">
+
+                            <Label
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Text="{Binding FullName}"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                TextColor="Black" />
+
+                            <Label
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Text="{Binding Email, StringFormat='Email: {0}'}"
+                                FontSize="16"
+                                TextColor="Gray" />
+
+                            <Label
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Text="{Binding MemberNo, StringFormat='Member No: {0}'}"
+                                FontSize="16"
+                                TextColor="Gray" />
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Path=BindingContext.OpenMemberDetailsCommand, Source={x:Reference MembersList}}"
+                                    CommandParameter="{Binding MemberNo}" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="No members found."
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        FontSize="16"
+                        FontAttributes="Italic"
+                        TextColor="Gray" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
+
+

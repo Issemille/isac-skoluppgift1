@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Informatics.MauiDBClient.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Informatics.MauiDBClient.Pages">
+
+    <ShellContent
+        Title="Members"
+        ContentTemplate="{DataTemplate pages:MemberPage}" />
+
+    <ShellContent
+        Title="Loans"
+        ContentTemplate="{DataTemplate pages:LoanPage}" />
+
+    <ShellContent
+        Title="Books"
+        ContentTemplate="{DataTemplate pages:BookPage}" />
+
+</Shell>
+
+
